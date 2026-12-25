@@ -22,12 +22,11 @@
   \par\vspace{0.3cm}
 
   \cvsection{cvPurple}{\large\textbf{$\genfrac{}{}{0pt}{2.0pt}{\text{TL;}}{\text{DR}}$}}{Summary}
-  \noindent Software engineer with a Master's degree in mathematics and nine years of professional experience
-  in fintech, eight of them with Scala as my main programming language. My past roles combined
-  software engineering, quantitative modeling, data science and data engineering, in work such as asset
-  allocation algorithms, probability models for automated trading, and calibration algorithms that update
-  model parameters automatically from live market data. Since 2026 I have been running my own company,
-  Anghammar konsult AB, working on reinforcement learning, LLM agents, local AI deployment and app development.
+  \noindent Software engineer and mathematician with a Master's degree in mathematics and nine years of
+  professional experience in fintech, eight of them with Scala as my main language. My work
+  has combined software engineering and quantitative modeling with some data science and data engineering, taking
+  probability models, calibration algorithms and asset allocation algorithms from prototype to production. Since 2026 I have run my own company, Anghammar konsult AB, where my main project is a
+  strategy game developed alongside its own AI.
   \vspace{0.15cm}
 
   \cvsection{cvMidnight}{\faBriefcase}{Experience}
@@ -42,53 +41,77 @@
         of matches to modeling, testing and performance analysis in production: Markov chains calibrated live
         to market data with Kalman-like filters (one an Unscented Kalman Filter), run as GPU Monte Carlo
         simulations (GLSL, Vulkan).
+      \item \textbf{Verified the models} against a separate analytical implementation and the outcomes of
+        thousands of matches, and wrote the model documentation for our partner.
+      \item \textbf{Designed the filtering of live market data} used for model calibration, and the checks that
+        halt trading when a market or a data feed behaves abnormally.
       \item \textbf{Integrated the models into the backtesting system}, and used it to test model
         configurations against stored market data and sports events.
-      \item \textbf{Ran live operations} on our Linux servers: regular system deployments, technical contact
-        for the system operators, and debugging live failures from server logs.
+      \item \textbf{Ran the real-time system in production} on our Linux servers: deployments,
+        technical contact for the operators, and debugging live failures from the logs.
       \item \textbf{Generalized the modeling framework} into an API designed to fit most sports.
       \item \textbf{Designed and deployed} an automated cryptocurrency trading robot.
       \item \textbf{Embedded our solution in a partner's codebase} in a joint venture project with a major
         sports data provider, working closely with their engineers.
-      \item \textbf{Contributed to the UI}: controls for live data filtering and model parameters.
       \item \textbf{Led the recruitment and onboarding} of a junior engineer.
     \end{itemize}
-    \textbf{Technologies:} Scala, MATLAB, JavaScript, GLSL, Apache Commons Math, Protobuf.
+    \textbf{Technologies:} Scala, MATLAB, Java, JavaScript, GLSL, Protobuf.
   }
   \cventry{2017--2018}{Mathematician}{Pentech Ltd}{Remote}{
     Developed and implemented asset allocation algorithms for pension funds.
     Analyzed financial data and built prototypes in MATLAB, with production implementation in C\#.
   }
   \cventry{2011--2017}{Teaching Assistant}{Chalmers University of Technology}{Gothenburg}{
-    Led exercise sessions for undergraduate courses, mainly in calculus and linear algebra, and MATLAB
-    computer exercises; mentored students in a preparatory mathematics course.
+    Led undergraduate exercise sessions in calculus, linear algebra and MATLAB.
+  }
+
+  \cvsection{cvBurgundy}{\faCode}{Programming}
+  \cvitem{Scala}{\textbf{Production systems.}
+    Eight years as my main language at Likeligood, in a mixed functional and object-oriented style.
+    Currently my preferred programming language.
+  }
+  \cvitem{Python}{\textbf{ML and generative AI.}
+    Robostrat's training pipeline (PyTorch), test suite and MCP server; custom and patched ComfyUI nodes
+    for AMD GPUs.
+  }
+  \cvitem{TypeScript/\\JavaScript}{\textbf{Web apps.}
+    Data scrapers and UI fixes at Likeligood; Robostrat's browser client, and Wiki Harness Racing.
+  }
+  \cvitem{Java}{\textbf{The JVM ecosystem.}
+    Integrating Java libraries into Scala code and debugging enterprise Java codebases at Likeligood.
+    I also read Kotlin, which is close to Scala.
+  }
+  \cvitem{MATLAB}{\textbf{Numerical computing.}
+    Used extensively since 2011 (university, Pentech, Likeligood), mainly numerical work and linear
+    algebra. My preferred language before Scala.
+  }
+  \cvitem{C\#}{\textbf{Production algorithms.}
+    Ten months of asset allocation algorithms at Pentech.
   }
 
   \cvsection{cvIndigo}{\LARGE$\mathbb{R}$}{Technical Proficiencies}
-  \cvitem{Generative AI}{
-    Tool-using LLM agents (MCP); agentic development (Claude Code, Antigravity); self-hosted LLM/VLM
-    serving (llama.cpp) behind Cloudflare; image generation (ComfyUI).
-  }
-  \cvitem{ML}{
-    Self-play reinforcement learning (PPO) with PyTorch on ROCm; ONNX in the browser.
-  }
   \cvitem{Mathematics}{
     Strong foundation in probability and time series modeling, including Markov chains, Monte Carlo
     simulation and Kalman filtering. Extensive academic background in linear and multilinear algebra, abstract algebra, real and
     complex analysis, and topology.
   }
+  \cvitem{ML}{
+    Self-play reinforcement learning (PPO) and transformers; PyTorch on ROCm, ONNX.
+  }
+  \cvitem{Generative AI}{
+    Tool-using LLM agents (MCP); agentic development (Claude Code, Antigravity); self-hosted LLM/VLM
+    serving (llama.cpp) behind Cloudflare; image generation (ComfyUI).
+  }
   \cvitem{Tools, OS}{Git, IntelliJ, SBT, \LaTeX; Windows, macOS and Linux, all three in regular use.}
 
   \cvsection{cvGreen}{\faEdit}{Projects}
   \cvitem{Robostrat}{
-    A turn-based strategy game developed alongside its own AI, as a testbed for an AI training workflow
-    intended to carry over to other turn-based strategy games. The bot is trained by self-play reinforcement
-    learning (PyTorch on ROCm, about a thousand games at a time) and plays in the browser via ONNX.
-    For efficient training, the rules first ran as a PyTorch copy on the GPU, and have since been migrated to a Rust core.
-    Training calls that core from Python and the browser runs it as WebAssembly, so the bot plays by exactly the rules it was trained on.
-    Language-model scouts (mostly Gemini) play the bot through an MCP server and report the weaknesses they find.
-    Their view of the board is text that does the hex geometry for them (reach, supply lines, attacks priced by playing them out),
-    leaving the strategy to the model.
+    A turn-based strategy game developed alongside its own AI, as a testbed for an AI training workflow. The bot
+    is a small transformer, trained by self-play reinforcement learning (about a thousand games at a time), and
+    plays in the browser via ONNX. For efficient training, the rules first ran as a PyTorch copy on the GPU, and
+    have since been migrated to a Rust core. Training calls that core from Python and the browser runs it as
+    WebAssembly, so the bot plays by exactly the rules it was trained on. Language models play against the bot
+    through an MCP server and report the weaknesses they find.
     \\[0.06cm]
     \url{https://anghammar.com/robostrat/}
   }
@@ -117,36 +140,12 @@
     \url{https://anghammar.com/knotnet/}
   }
 
-  \cvsection{cvBurgundy}{\faCode}{Programming}
-  \cvitem{Scala}{\textbf{Production systems.}
-    Eight years as my main language at Likeligood, in a mixed functional and object-oriented style.
-    Currently my preferred programming language.
-  }
-  \cvitem{Python}{\textbf{ML and generative AI.}
-    Robostrat's training pipeline (PyTorch), test suite and MCP server; custom and patched ComfyUI nodes
-    for AMD GPUs; everyday scripting.
-  }
-  \cvitem{TypeScript/\\JavaScript}{\textbf{Web apps.}
-    Data scrapers and UI fixes at Likeligood; Robostrat's browser client, and Wiki Harness Racing.
-  }
-  \cvitem{Java}{\textbf{The JVM ecosystem.}
-    Integrating Java libraries into Scala code and debugging enterprise Java codebases at Likeligood.
-    I also read Kotlin, which is close to Scala.
-  }
-  \cvitem{MATLAB}{\textbf{Numerical computing.}
-    Used extensively since 2011 (university, Pentech, Likeligood), mainly numerical work and linear
-    algebra. My preferred language before Scala.
-  }
-  \cvitem{C\#}{\textbf{Production algorithms.}
-    Ten months implementing asset allocation algorithms in production at Pentech.
-  }
-
   \cvsection{cvBlue}{\faGraduationCap}{Education}
-  \cvitem{2015--2017}{Various university courses; mainly graduate-level courses in mathematics.}
+  \cvitem{2015--2018}{Further university courses, mainly graduate-level mathematics.}
   \cventry{2013--2015}{Master of Science in Mathematics}{University of Gothenburg}{}{
     \textbf{Master's Thesis:} \emph{Singular and de Rham Cohomology for the Grassmannian} (Supervisor: Genkai Zhang).
-    Studies singular and de Rham cohomologies for the Grassmannian, exploring Schubert calculus
-    and a possible generalization of Horn's conjecture.
+    Computes the Poincar\'e polynomial with de Rham cohomology, builds a CW complex from Schubert cells, and
+    gives an algorithm for counting them.
   }
   \cventry{2010--2013}{Bachelor of Science in Mathematics}{University of Gothenburg}{}{}
 
